@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Roboto_Flex } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/content";
+import { Analytics } from "@vercel/analytics/next";
 
 // Roboto Flex is the variable font used throughout the Figma design.
 const robotoFlex = Roboto_Flex({
@@ -59,6 +60,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full bg-background text-foreground">
         {children}
+        <Analytics />
       </body>
     </html>
   );

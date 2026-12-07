@@ -148,6 +148,8 @@ export type Project = {
   image: string;
   /** Optional link to a live, clickable prototype ("Try it out"). */
   tryUrl?: string;
+  /** Link "Try it out" straight to the live site in a new tab instead of opening the modal. */
+  tryExternal?: boolean;
   /** Open the prototype in a phone-sized modal instead of the full-screen one. */
   tryMobile?: boolean;
   /** Optional embeddable video ("See how it works"), e.g. an Instagram /embed URL. */
@@ -263,5 +265,6 @@ export const projects: Project[] = [
       "A personal project that started with my own problem: too many streaming services and never knowing what to watch. Whatshouldwewatch.tv brings the top shows, movies, and live sports from every service into one place, and if deciding takes too long, a timer picks something for you.",
     image: "/work/whatshouldwewatch.png",
     tryUrl: "https://www.whatshouldwewatch.tv/",
+    tryExternal: true,
   },
 ];

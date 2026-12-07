@@ -133,12 +133,12 @@ export const hoverCards: Record<string, HoverCard> = {
   },
 };
 
-export const companies = ["NOVA", "Checkmate"] as const;
+export const companies = ["NOVA", "Checkmate", "Whatshouldwewatch"] as const;
 export type Company = (typeof companies)[number];
 
 export type Project = {
   slug: string;
-  /** Which pill (NOVA / Checkmate) this project is listed under. */
+  /** Which pill (NOVA / Checkmate / Whatshouldwewatch) this project is listed under. */
   company: Company;
   title: string;
   tags: string;
@@ -252,5 +252,16 @@ export const projects: Project[] = [
     description:
       "Designed a web app and Chrome extension to mirror the hero mobile experience. Maintains and publishes changes to web surfaces ranging from marketing sites to SEO pages.",
     image: "/work/checkmate-web.png",
+  },
+  {
+    slug: "whatshouldwewatch",
+    company: "Whatshouldwewatch",
+    title: "Whatshouldwewatch.tv",
+    tags: "personal project, product design, brand design, web, claude code",
+    period: "2026 - Present",
+    description:
+      "A personal project that started with my own problem: too many streaming services and never knowing what to watch. Whatshouldwewatch.tv brings the top shows, movies, and live sports from every service into one place, and if deciding takes too long, a timer picks something for you.",
+    image: "/work/whatshouldwewatch.png",
+    tryUrl: "https://www.whatshouldwewatch.tv/",
   },
 ];

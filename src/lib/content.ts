@@ -150,6 +150,8 @@ export type Project = {
   tryUrl?: string;
   /** Link "Try it out" straight to the live site in a new tab instead of opening the modal. */
   tryExternal?: boolean;
+  /** Custom text for the "Try it out" button. */
+  tryLabel?: string;
   /** Open the prototype in a phone-sized modal instead of the full-screen one. */
   tryMobile?: boolean;
   /** Optional embeddable video ("See how it works"), e.g. an Instagram /embed URL. */
@@ -266,5 +268,6 @@ export const projects: Project[] = [
     image: "/work/whatshouldwewatch.png",
     tryUrl: "https://www.whatshouldwewatch.tv/",
     tryExternal: true,
+    tryLabel: "Visit whatshouldwewatch",
   },
 ];

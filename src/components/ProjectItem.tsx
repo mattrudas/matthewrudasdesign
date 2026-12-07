@@ -55,7 +55,7 @@ export default function ProjectItem({ project }: { project: Project }) {
                 rel="noopener"
                 className="inline-flex items-center rounded-full border border-border px-4 py-1.5 text-sm text-foreground transition-colors hover:bg-surface active:opacity-70"
               >
-                Try it out
+                {project.tryLabel ?? "Try it out"}
               </a>
             ) : project.tryUrl ? (
               <button

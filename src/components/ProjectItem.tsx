@@ -48,7 +48,16 @@ export default function ProjectItem({ project }: { project: Project }) {
 
         {project.tryUrl || project.videoUrl ? (
           <div className="mt-4 flex flex-wrap gap-2">
-            {project.tryUrl ? (
+            {project.tryUrl && project.tryExternal ? (
+              <a
+                href={project.tryUrl}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center rounded-full border border-border px-4 py-1.5 text-sm text-foreground transition-colors hover:bg-surface active:opacity-70"
+              >
+                Try it out
+              </a>
+            ) : project.tryUrl ? (
               <button
                 type="button"
                 onClick={() => setProtoOpen(true)}
@@ -70,7 +79,7 @@ export default function ProjectItem({ project }: { project: Project }) {
         ) : null}
       </div>
 
-      {protoOpen && project.tryUrl ? (
+      {protoOpen && project.tryUrl && !project.tryExternal ? (
         <PrototypeModal
           title={project.title}
           url={project.tryUrl}

@@ -21,9 +21,20 @@ const LOGOS: Record<Company, React.ReactNode> = {
       <path d="M22.8032 0L10.3285 15.0695V5.68801H0V15.9975L13.0006 16C18.2094 16 22.5668 13.8123 25.695 10.0332L34 0.000839826L22.8032 0Z" />
     </svg>
   ),
+  // The stacked WS/WW mark from whatshouldwewatch.tv
+  Whatshouldwewatch: (
+    <svg width="14" height="14" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+      <g fontFamily="Helvetica Neue, Arial, sans-serif" fontWeight="700" fontSize="22" textAnchor="middle">
+        <text x="10.5" y="18">W</text>
+        <text x="30" y="18">S</text>
+        <text x="10.5" y="39">W</text>
+        <text x="30" y="39">W</text>
+      </g>
+    </svg>
+  ),
 };
 
-/** Work list with NOVA / Checkmate pills. NOVA is selected by default. */
+/** Work list with NOVA / Checkmate / Whatshouldwewatch pills. NOVA is selected by default. */
 export default function WorkFeed() {
   const [active, setActive] = useState<Company>("NOVA");
   // Soft shadow under the pinned pills only once the work card has scrolled

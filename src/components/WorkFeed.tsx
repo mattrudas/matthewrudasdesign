@@ -34,9 +34,12 @@ const LOGOS: Record<Company, React.ReactNode> = {
   ),
 };
 
-/** Work list with NOVA / Checkmate / Whatshouldwewatch pills. NOVA is selected by default. */
+type Tab = "All" | Company;
+const TABS: Tab[] = ["All", ...companies];
+
+/** Work list with All / NOVA / Checkmate / Whatshouldwewatch pills. All (the first project from each company) is selected by default. */
 export default function WorkFeed() {
-  const [active, setActive] = useState<Company>("NOVA");
+  const [active, setActive] = useState<Tab>("All");
   // Soft shadow under the pinned pills only once the work card has scrolled
   const barRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -48,7 +51,10 @@ export default function WorkFeed() {
     scroller.addEventListener("scroll", onScroll, { passive: true });
     return () => scroller.removeEventListener("scroll", onScroll);
   }, []);
-  const visible = projects.filter((project) => project.company === active);
+  const visible =
+    active === "All"
+      ? companies.flatMap((company) => projects.find((project) => project.company === company) ?? [])
+      : projects.filter((project) => project.company === active);
 
   return (
     <>
@@ -59,8 +65,8 @@ export default function WorkFeed() {
           scrolled ? "lg:shadow-[0_6px_14px_-8px_rgba(0,0,0,0.08)]" : ""
         }`}
       >
-      <div role="group" aria-label="Filter work by company" className="flex h-12 items-center gap-2">
-        {companies.map((company) => {
+      <div role="group" aria-label="Filter work by company" className="-mx-1 flex h-12 items-center gap-2 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {TABS.map((company) => {
           const selected = company === active;
           return (
             <button
@@ -68,13 +74,13 @@ export default function WorkFeed() {
               type="button"
               aria-pressed={selected}
               onClick={() => setActive(company)}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm transition-colors ${
+              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-1.5 text-sm transition-colors ${
                 selected
                   ? "border-button bg-button text-button-contrast"
                   : "border-border text-muted-strong hover:text-foreground"
               }`}
             >
-              {LOGOS[company]}
+              {company !== "All" && LOGOS[company]}
               {company}
             </button>
           );

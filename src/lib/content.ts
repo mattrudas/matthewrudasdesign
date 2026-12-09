@@ -204,7 +204,7 @@ export const projects: Project[] = [
     tags: "product design, brand design, user research",
     period: "2022 - 2026",
     description:
-      "0 → 2M+ downloads from my initial wireframes to the mobile experience I left behind. Through many transformations the app came to center on accruing rewards, referrals, discounts, wish listing and order tracking, and reached 4.7/5 stars in the App Store.",
+      "0 → 2M+ downloads from my initial wireframes to the full mobile experience. Through many transformations the app came to center on accruing rewards, referrals, discounts, wish listing and order tracking, and reached 4.7/5 stars in the App Store.",
     image: "/work/checkmate-app.png",
   },
   {

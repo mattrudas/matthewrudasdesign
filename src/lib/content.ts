@@ -162,7 +162,7 @@ export const projects: Project[] = [
   {
     slug: "nova-career",
     company: "NOVA",
-    title: "NOVA Career / Website Redesign",
+    title: "NOVA Platform Redesign",
     tags: "product design, iOS, web, interactive prototyping, claude code",
     period: "2026 - Present",
     description:

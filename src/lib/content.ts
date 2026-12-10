@@ -214,7 +214,7 @@ export const projects: Project[] = [
     tags: "product design, brand design, user research",
     period: "2022 - 2026",
     description:
-      "Our hero product with 250k+ MAUs and millions in $ saved.The extension covers a consumer’s e-commerce journey serving as a cohesive experience for discounts, wish listing, and personalized discount offers at partner sites.",
+      "Our hero product with 250k+ MAUs and millions saved. The extension covers a consumer’s e-commerce journey serving as a cohesive experience for discounts, wish listing, and personalized discount offers at partner sites.",
     image: "/work/checkmate-extension.png",
   },
   {
@@ -251,10 +251,10 @@ export const projects: Project[] = [
     slug: "web",
     company: "Checkmate",
     title: "Checkmate Web",
-    tags: "brand design, graphic design, design systems, deck design",
+    tags: "web design, chrome extension, marketing sites, SEO",
     period: "2022 - 2026",
     description:
-      "Designed a web app and Chrome extension to mirror the hero mobile experience. Maintains and publishes changes to web surfaces ranging from marketing sites to SEO pages.",
+      "Designed a web app and Chrome extension to mirror the hero mobile experience. Maintained and published changes to web surfaces ranging from marketing sites to SEO pages.",
     image: "/work/checkmate-web.png",
   },
   {

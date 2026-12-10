@@ -166,7 +166,7 @@ export const projects: Project[] = [
     tags: "product design, iOS, web, interactive prototyping, claude code",
     period: "2026 - Present",
     description:
-      "Designing the Career hub where creatives keep track of their project credits, clients, and collaborators in one place.",
+      "Migrating NOVA to a new design system while redesigning collaborative projects, unified profiles, and the Career hub where creatives track their credits, clients, and collaborators.",
     image: "/work/nova-career.png",
     // Coded prototype: Career page (You hub)
     tryUrl: "https://novaproto.vercel.app/",

@@ -35,9 +35,18 @@ const LOGOS: Record<Company, React.ReactNode> = {
 };
 
 type Tab = "All" | Company;
+
+/** Alternate companies, spreading each one's projects evenly through the list so no company bunches up at the end.
+ *  Each project is placed at (its index / its company's count); ties keep company order, so every list starts with NOVA. */
+function interleave<T>(groups: T[][]): T[] {
+  return groups
+    .flatMap((g, gi) => g.map((item, i) => ({ item, at: i / g.length, gi })))
+    .sort((x, y) => x.at - y.at || x.gi - y.gi)
+    .map((x) => x.item);
+}
 const TABS: Tab[] = ["All", ...companies];
 
-/** Work list with All / NOVA / Checkmate / Whatshouldwewatch pills. All (the first project from each company) is selected by default. */
+/** Work list with All / NOVA / Checkmate / Whatshouldwewatch pills. All (every project, alternating between companies) is selected by default. */
 export default function WorkFeed() {
   const [active, setActive] = useState<Tab>("All");
   // Soft shadow under the pinned pills only once the work card has scrolled
@@ -53,7 +62,7 @@ export default function WorkFeed() {
   }, []);
   const visible =
     active === "All"
-      ? companies.flatMap((company) => projects.find((project) => project.company === company) ?? [])
+      ? interleave(companies.map((company) => projects.filter((project) => project.company === company)))
       : projects.filter((project) => project.company === active);
 
   return (

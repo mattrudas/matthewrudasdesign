@@ -265,7 +265,7 @@ export const projects: Project[] = [
     period: "2026 - Present",
     description:
       "A personal project that started with my own problem: too many streaming services and never knowing what to watch. Whatshouldwewatch.tv brings the top shows, movies, and live sports from every service into one place, and if deciding takes too long, a timer picks something for you.",
-    image: "/work/whatshouldwewatch.png",
+    image: "/work/whatshouldwewatch-web-mobile.png",
     tryUrl: "https://www.whatshouldwewatch.tv/",
     tryExternal: true,
     tryLabel: "Visit whatshouldwewatch",

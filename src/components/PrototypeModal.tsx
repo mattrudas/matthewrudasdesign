@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useId } from "react";
+import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 
 type PrototypeModalProps = {
   title: string;
   url: string;
   onClose: () => void;
+  /** Optional versions of the prototype (e.g. Mobile / Web), shown as a toggle in the header. */
+  options?: { label: string; url: string }[];
   /** "full" = near full screen (prototypes); "media" = narrow portrait (Instagram embeds). */
   variant?: "full" | "media" | "mobile";
 };
@@ -21,8 +23,11 @@ export default function PrototypeModal({
   url,
   onClose,
   variant = "full",
+  options,
 }: PrototypeModalProps) {
   const titleId = useId();
+  const [active, setActive] = useState(0);
+  const src = options?.[active]?.url ?? url;
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
@@ -57,9 +62,33 @@ export default function PrototypeModal({
         }`}
       >
         <div className="flex h-12 shrink-0 items-center justify-between border-b border-border pr-2 pl-5">
-          <h2 id={titleId} className="text-sm text-foreground">
+          <h2 id={titleId} className="min-w-0 flex-1 truncate text-sm text-foreground">
             {title}
           </h2>
+          {options && options.length > 1 ? (
+            <div
+              role="group"
+              aria-label="Prototype version"
+              className="mx-3 flex shrink-0 rounded-full bg-surface p-0.5"
+            >
+              {options.map((o, i) => (
+                <button
+                  key={o.label}
+                  type="button"
+                  aria-pressed={i === active}
+                  onClick={() => setActive(i)}
+                  className={`rounded-full px-3 py-1 text-sm transition-colors ${
+                    i === active
+                      ? "bg-card text-foreground shadow-sm"
+                      : "text-muted hover:text-foreground"
+                  }`}
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          <div className="flex flex-1 justify-end">
           <button
             type="button"
             onClick={onClose}
@@ -76,9 +105,11 @@ export default function PrototypeModal({
               />
             </svg>
           </button>
+          </div>
         </div>
         <iframe
-          src={url}
+          key={src}
+          src={src}
           title={variant === "media" ? `${title} video` : `${title} prototype`}
           className="h-full w-full flex-1 border-0 bg-white"
         />

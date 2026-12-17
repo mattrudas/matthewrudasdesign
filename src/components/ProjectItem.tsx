@@ -83,6 +83,7 @@ export default function ProjectItem({ project }: { project: Project }) {
         <PrototypeModal
           title={project.title}
           url={project.tryUrl}
+          options={project.tryOptions}
           variant={project.tryMobile ? "mobile" : "full"}
           onClose={() => setProtoOpen(false)}
         />

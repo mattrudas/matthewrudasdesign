@@ -176,6 +176,21 @@ export const projects: Project[] = [
     videoUrl: "https://www.instagram.com/p/DfYFQXqAbz-/embed/?img_index=2",
   },
   {
+    slug: "nova-post-a-job",
+    company: "NOVA",
+    title: "NOVA Post a Job",
+    tags: "product design, iOS, web, interactive prototyping, claude code",
+    period: "2026 - Present",
+    description:
+      "Rebuilding how brands hire creatives on NOVA: one page to set the location, dates and every role with its own rate, then review, pick how to post, and publish several listings at once across iOS and web.",
+    image: "/work/nova-post-a-job.png",
+    tryUrl: "https://novaproto-five.vercel.app/post-job-mobile.html",
+    tryOptions: [
+      { label: "Mobile", url: "https://novaproto-five.vercel.app/post-job-mobile.html" },
+      { label: "Web", url: "https://novaproto-five.vercel.app/post-job.html#form" },
+    ],
+  },
+  {
     slug: "nova-profile",
     company: "NOVA",
     title: "NOVA Profile",
@@ -198,21 +213,6 @@ export const projects: Project[] = [
     image: "/work/nova-collaborative-projects.png",
     tryUrl: "https://novaproto.vercel.app/add-to-profile.html",
     tryMobile: true,
-  },
-  {
-    slug: "nova-post-a-job",
-    company: "NOVA",
-    title: "NOVA Post a Job",
-    tags: "product design, iOS, web, interactive prototyping, claude code",
-    period: "2026 - Present",
-    description:
-      "Rebuilding how brands hire creatives on NOVA: one page to set the location, dates and every role with its own rate, then review, pick how to post, and publish several listings at once across iOS and web.",
-    image: "/work/nova-post-a-job.png",
-    tryUrl: "https://novaproto-five.vercel.app/post-job-mobile.html",
-    tryOptions: [
-      { label: "Mobile", url: "https://novaproto-five.vercel.app/post-job-mobile.html" },
-      { label: "Web", url: "https://novaproto-five.vercel.app/post-job.html#form" },
-    ],
   },
   {
     slug: "app",

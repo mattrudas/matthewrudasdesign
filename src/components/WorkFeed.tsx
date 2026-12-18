@@ -74,8 +74,9 @@ export default function WorkFeed() {
           scrolled ? "lg:shadow-[0_6px_14px_-8px_rgba(0,0,0,0.08)]" : ""
         }`}
       >
-      {/* Phones: label the section, since the work follows the intro in one column */}
-      <h2 className="mb-3 border-t border-border pt-6 text-xl text-foreground lg:hidden">My work</h2>
+      {/* Phones: full-width divider and a section label, since the work follows the intro in one column */}
+      <div aria-hidden="true" className="-mx-6 mb-6 h-1 bg-border lg:hidden" />
+      <h2 className="mb-3 text-xl text-foreground lg:hidden">My work</h2>
       <div role="group" aria-label="Filter work by company" className="-mx-1 flex h-12 items-center gap-2 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {TABS.map((company) => {
           const selected = company === active;

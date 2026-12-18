@@ -1,5 +1,4 @@
 import { intro, site, socials } from "@/lib/content";
-import MobileBio from "./MobileBio";
 import RichText from "./RichText";
 
 export default function Sidebar() {
@@ -13,7 +12,7 @@ export default function Sidebar() {
           <RichText text={intro.headingRest} linkClassName="font-normal" />
         </h1>
 
-        {/* Story paragraphs: desktop shows them here; phones get them in MobileBio below */}
+        {/* Story paragraphs are desktop-only; on phones the work comes first */}
         <div className="mt-10 hidden w-full gap-4 lg:flex">
           <span
             aria-hidden="true"
@@ -27,17 +26,6 @@ export default function Sidebar() {
             ))}
           </div>
         </div>
-
-        {/* Phones: the same bio, folded behind a card so the work comes first */}
-        <MobileBio
-          portrait={site.aboutPortrait}
-        >
-          {intro.paragraphs.map((paragraph, i) => (
-            <p key={i}>
-              <RichText text={paragraph} />
-            </p>
-          ))}
-        </MobileBio>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 lg:mt-9">
           <a
@@ -60,30 +48,6 @@ export default function Sidebar() {
               />
             </svg>
           </a>
-          <nav
-            className="flex items-center gap-2.5 lg:hidden"
-            aria-label="Social"
-          >
-            {socials.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={item.label}
-                className="inline-flex h-8 w-8 items-center justify-center transition-transform hover:-translate-y-0.5"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.icon}
-                  alt=""
-                  width={32}
-                  height={32}
-                  className="h-8 w-8"
-                />
-              </a>
-            ))}
-          </nav>
         </div>
       </div>
 

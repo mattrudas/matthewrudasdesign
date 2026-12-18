@@ -10,10 +10,13 @@ import AboutLetter from "./AboutLetter";
  */
 export default function AboutNavItem({
   label,
-  active,
+  active = false,
+  className,
 }: {
   label: string;
-  active: boolean;
+  active?: boolean;
+  /** Replaces the nav link styling (e.g. inside the mobile menu). */
+  className?: string;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -37,9 +40,12 @@ export default function AboutNavItem({
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className={`transition-colors hover:text-accent active:opacity-60 ${
-          active || open ? "text-accent" : "text-foreground"
-        }`}
+        className={
+          className ??
+          `transition-colors hover:text-accent active:opacity-60 ${
+            active || open ? "text-accent" : "text-foreground"
+          }`
+        }
       >
         {label}
       </button>

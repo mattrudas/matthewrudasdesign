@@ -5,14 +5,15 @@ export default function Sidebar() {
   return (
     <aside className="flex min-h-0 flex-1 flex-col lg:pr-16">
       {/* Intro block — vertically centered between nav and socials */}
-      <div className="flex flex-1 flex-col justify-center py-8">
+      <div className="flex flex-1 flex-col justify-center pt-8 pb-6 lg:py-8">
         <h1 className="text-[28px] leading-snug font-normal text-balance sm:text-[32px]">
           {intro.headingLead}
           <span className="text-accent">{intro.headingName}</span>
           <RichText text={intro.headingRest} linkClassName="font-normal" />
         </h1>
 
-        <div className="mt-10 flex w-full gap-4">
+        {/* Story paragraphs are desktop-only; on phones the work comes first (the full story is on About) */}
+        <div className="mt-10 hidden w-full gap-4 lg:flex">
           <span
             aria-hidden="true"
             className="w-px shrink-0 self-stretch bg-border"
@@ -29,7 +30,7 @@ export default function Sidebar() {
         <a
           id="contact"
           href={`mailto:${site.email}`}
-          className="mt-9 inline-flex w-fit items-center gap-2 rounded-full bg-button px-6 py-2 text-button-contrast transition-transform hover:-translate-y-0.5"
+          className="mt-6 inline-flex w-fit lg:mt-9 items-center gap-2 rounded-full bg-button px-6 py-2 text-button-contrast transition-transform hover:-translate-y-0.5"
         >
           Get in touch
           <svg

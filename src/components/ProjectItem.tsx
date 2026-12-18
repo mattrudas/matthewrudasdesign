@@ -17,7 +17,7 @@ export default function ProjectItem({ project }: { project: Project }) {
         type="button"
         onClick={() => setLightboxOpen(true)}
         aria-label={`View ${project.title} full size`}
-        className="group relative block aspect-[788/364] w-full cursor-zoom-in overflow-hidden rounded-[12px] bg-surface text-left"
+        className="group relative -mx-6 block aspect-[788/364] w-[calc(100%+48px)] cursor-zoom-in overflow-hidden bg-surface text-left lg:mx-0 lg:w-full lg:rounded-[12px]"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -28,18 +28,25 @@ export default function ProjectItem({ project }: { project: Project }) {
       </button>
 
       <div className="pt-4">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <h2 className="text-base text-foreground">{project.title}</h2>
-            <p className="text-sm text-tag">{project.tags}</p>
+        {/* Phones: title and period share a row, tags run full width below. Desktop: tags sit under the title. */}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 lg:flex-nowrap lg:items-start lg:gap-4">
+          <div className="contents lg:flex lg:flex-col lg:gap-1">
+            <h2 className="order-1 text-base text-foreground lg:order-none">
+              {project.title}
+            </h2>
+            <p className="order-3 basis-full text-sm text-tag lg:order-none lg:basis-auto">
+              {project.tags}
+            </p>
           </div>
-          <span className="mr-4 shrink-0 text-base text-muted">{project.period}</span>
+          <span className="order-2 shrink-0 text-sm text-muted lg:order-none lg:mr-4 lg:text-base">
+            {project.period}
+          </span>
         </div>
 
         <div className="mt-4 flex gap-2">
           <span
             aria-hidden="true"
-            className="w-px shrink-0 self-stretch bg-border"
+            className="hidden w-px shrink-0 self-stretch bg-border lg:block"
           />
           <p className="text-sm font-light text-description">
             {project.description}

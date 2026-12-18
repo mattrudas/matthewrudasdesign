@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import AboutLetter from "./AboutLetter";
 
@@ -10,10 +10,13 @@ import AboutLetter from "./AboutLetter";
  */
 export default function AboutNavItem({
   label,
-  active,
+  active = false,
+  className,
 }: {
-  label: string;
-  active: boolean;
+  label: ReactNode;
+  active?: boolean;
+  /** Replaces the nav link styling, for other entry points to the letter. */
+  className?: string;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -37,9 +40,12 @@ export default function AboutNavItem({
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className={`transition-colors hover:text-accent active:opacity-60 ${
-          active || open ? "text-accent" : "text-foreground"
-        }`}
+        className={
+          className ??
+          `transition-colors hover:text-accent active:opacity-60 ${
+            active || open ? "text-accent" : "text-foreground"
+          }`
+        }
       >
         {label}
       </button>
@@ -65,7 +71,13 @@ export default function AboutNavItem({
                   aria-label="Close"
                   className="absolute top-3 right-3 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full bg-card transition-colors hover:bg-surface active:opacity-60"
                 >
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
                     <path
                       d="M12 4L4 12M4 4l8 8"
                       stroke="currentColor"

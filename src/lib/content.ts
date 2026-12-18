@@ -41,6 +41,11 @@ export const socials = [
     href: "https://open.spotify.com/artist/2L4Mh7U1DsU88Fmw45cDo7?si=mMO97YLRSKuhw8uTBo-0Cg",
     icon: "/social/spotify.png",
   },
+  {
+    label: "GitHub",
+    href: "https://github.com/mattrudas",
+    icon: "/social/github.png",
+  },
 ] as const;
 
 /**

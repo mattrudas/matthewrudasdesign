@@ -47,7 +47,7 @@ export default function SiteNav({ pathname = "" }: { pathname?: string }) {
           alt=""
           width={48}
           height={48}
-          className="avatar-flicker h-9 w-9 rounded-full object-cover lg:h-12 lg:w-12"
+          className="h-9 w-9 rounded-full object-cover lg:h-12 lg:w-12"
         />
       </a>
 

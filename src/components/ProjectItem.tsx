@@ -17,7 +17,7 @@ export default function ProjectItem({ project }: { project: Project }) {
         type="button"
         onClick={() => setLightboxOpen(true)}
         aria-label={`View ${project.title} full size`}
-        className="group relative -mx-6 block aspect-[788/364] w-[calc(100%+48px)] cursor-zoom-in overflow-hidden bg-surface text-left lg:mx-0 lg:w-full lg:rounded-[12px]"
+        className="group relative block aspect-[788/364] w-full cursor-zoom-in overflow-hidden rounded-[12px] bg-surface text-left"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

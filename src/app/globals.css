@@ -438,18 +438,3 @@ body {
     animation: none;
   }
 }
-
-/* Phones: the centered nav avatar flickers softly, like an old bulb */
-@media (max-width: 1023.98px) {
-  .avatar-flicker {
-    animation: avatar-flicker 6s linear infinite;
-  }
-}
-@keyframes avatar-flicker {
-  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
-  20%, 24% { opacity: 0.45; }
-  55% { opacity: 0.7; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .avatar-flicker { animation: none; }
-}

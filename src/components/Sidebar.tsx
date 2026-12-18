@@ -1,5 +1,5 @@
-import { about, intro, site, socials } from "@/lib/content";
-import AboutNavItem from "./AboutNavItem";
+import { intro, site, socials } from "@/lib/content";
+import MobileBio from "./MobileBio";
 import RichText from "./RichText";
 
 export default function Sidebar() {
@@ -13,7 +13,7 @@ export default function Sidebar() {
           <RichText text={intro.headingRest} linkClassName="font-normal" />
         </h1>
 
-        {/* Story paragraphs are desktop-only; on phones the work comes first (the full story is on About) */}
+        {/* Story paragraphs: desktop shows them here; phones get them in MobileBio below */}
         <div className="mt-10 hidden w-full gap-4 lg:flex">
           <span
             aria-hidden="true"
@@ -28,42 +28,16 @@ export default function Sidebar() {
           </div>
         </div>
 
-        {/* Phones: the intro paragraphs are hidden, so point to the full letter instead */}
-        <AboutNavItem
-          className="mt-6 flex w-full items-center gap-3 rounded-[14px] bg-card px-4 py-3 text-left transition-opacity active:opacity-70 lg:hidden"
-          label={
-            <>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={site.aboutPortrait}
-                alt=""
-                width={36}
-                height={36}
-                className="h-9 w-9 shrink-0 rounded-full object-cover"
-              />
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-sm text-foreground">A note from me</span>
-                <span className="text-sm text-muted">{about.date}</span>
-              </span>
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 16 16"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0 text-muted"
-              >
-                <path
-                  d="M6 3.5L10.5 8L6 12.5"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </>
-          }
-        />
+        {/* Phones: the same bio, folded behind a card so the work comes first */}
+        <MobileBio
+          portrait={site.aboutPortrait}
+        >
+          {intro.paragraphs.map((paragraph, i) => (
+            <p key={i}>
+              <RichText text={paragraph} />
+            </p>
+          ))}
+        </MobileBio>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 lg:mt-9">
           <a

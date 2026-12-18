@@ -5,8 +5,8 @@ export default function Sidebar() {
   return (
     <aside className="flex min-h-0 flex-1 flex-col lg:pr-16">
       {/* Intro block — vertically centered between nav and socials */}
-      <div className="flex flex-1 flex-col justify-center pt-8 pb-2 lg:py-8">
-        <h1 className="text-[28px] leading-snug font-normal text-balance sm:text-[32px]">
+      <div className="flex flex-1 flex-col items-center justify-center pt-8 pb-2 text-center lg:items-start lg:py-8 lg:text-left">
+        <h1 className="text-[24px] leading-snug font-normal text-balance sm:text-[32px]">
           {intro.headingLead}
           <span className="text-accent">{intro.headingName}</span>
           <RichText text={intro.headingRest} linkClassName="font-normal" />

@@ -281,7 +281,7 @@ export const projects: Project[] = [
     tags: "personal project, product design, brand design, web, claude code",
     period: "2026 - Present",
     description:
-      "A personal project that started with my own problem: too many streaming services and never knowing what to watch. Whatshouldwewatch.tv brings the top shows, movies, and live sports from every service into one place, and if deciding takes too long, a timer picks something for you.",
+      "A site I built from scratch and maintain to keep learning SEO, APIs, databases and building with AI. It pulls every streaming service into one place, so I always know where to find my favorite movies and live sports.",
     image: "/work/whatshouldwewatch-web-mobile.png",
     tryUrl: "https://www.whatshouldwewatch.tv/",
     tryExternal: true,

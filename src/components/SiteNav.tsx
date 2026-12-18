@@ -1,16 +1,40 @@
 import { nav, site } from "@/lib/content";
 import AboutNavItem from "./AboutNavItem";
+import MobileMenu from "./MobileMenu";
 
 /**
  * Top navigation. About opens the letter in a pop-up (AboutNavItem); the
  * /about page still exists for direct links.
- * Avatar GIF links home.
+ * Avatar GIF links home. On phones the links move into a hamburger menu
+ * to the left of the avatar.
  */
 export default function SiteNav({ pathname = "" }: { pathname?: string }) {
   const homeActive = pathname === "/";
 
+  const menuItemClass =
+    "w-full rounded-[10px] px-3 py-2.5 text-left text-foreground transition-colors active:bg-surface";
+
   return (
-    <nav className="flex items-center gap-12" aria-label="Primary">
+    <nav className="flex items-center gap-3 lg:gap-12" aria-label="Primary">
+      <MobileMenu>
+        {nav.map((item) =>
+          item.href === "/about" ? (
+            <AboutNavItem key={item.href} label={item.label} className={menuItemClass} />
+          ) : (
+            <a
+              key={item.href}
+              href={item.href}
+              {...(item.href.startsWith("http")
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+              className={menuItemClass}
+            >
+              {item.label}
+            </a>
+          ),
+        )}
+      </MobileMenu>
+
       <a
         href="/"
         aria-label="Home"
@@ -23,10 +47,11 @@ export default function SiteNav({ pathname = "" }: { pathname?: string }) {
           alt=""
           width={48}
           height={48}
-          className="h-12 w-12 rounded-full object-cover"
+          className="h-9 w-9 rounded-full object-cover lg:h-12 lg:w-12"
         />
       </a>
 
+      <div className="hidden items-center gap-12 lg:flex">
       {nav.map((item) => {
         const external = item.href.startsWith("http");
         const isInternalPage =
@@ -57,6 +82,7 @@ export default function SiteNav({ pathname = "" }: { pathname?: string }) {
           </a>
         );
       })}
+      </div>
     </nav>
   );
 }

@@ -438,39 +438,3 @@ body {
     animation: none;
   }
 }
-
-/* Mobile bio pop-up: softer, slower in and a gentle fade-out on close */
-.bio-scrim {
-  animation: bio-fade-in 0.45s ease-out both;
-}
-.bio-modal {
-  animation: bio-rise-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.bio-scrim[data-closing="true"] {
-  animation: bio-fade-out 0.32s ease-in-out both;
-}
-.bio-scrim[data-closing="true"] .bio-modal {
-  animation: bio-sink-out 0.32s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-
-@keyframes bio-fade-in {
-  from { opacity: 0; }
-}
-@keyframes bio-rise-in {
-  from { opacity: 0; transform: translateY(24px) scale(0.97); }
-}
-@keyframes bio-fade-out {
-  to { opacity: 0; }
-}
-@keyframes bio-sink-out {
-  to { opacity: 0; transform: translateY(12px) scale(0.985); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bio-scrim,
-  .bio-modal,
-  .bio-scrim[data-closing="true"],
-  .bio-scrim[data-closing="true"] .bio-modal {
-    animation-duration: 0.01s;
-  }
-}

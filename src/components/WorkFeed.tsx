@@ -75,7 +75,7 @@ export default function WorkFeed() {
         }`}
       >
       {/* Phones: label the section, since the work follows the intro in one column */}
-      <h2 className="mb-3 text-xl text-foreground lg:hidden">My work</h2>
+      <h2 className="mb-3 border-t border-border pt-6 text-xl text-foreground lg:hidden">My work</h2>
       <div role="group" aria-label="Filter work by company" className="-mx-1 flex h-12 items-center gap-2 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {TABS.map((company) => {
           const selected = company === active;

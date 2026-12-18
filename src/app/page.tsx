@@ -18,7 +18,7 @@ export default function Home() {
     <div className="pb-10 lg:pb-0">
       <AboutHashRedirect />
 
-      <div className="grid gap-12 px-6 lg:grid-cols-2 lg:gap-10 lg:px-0">
+      <div className="grid gap-6 px-6 lg:grid-cols-2 lg:gap-10 lg:px-0">
         {/* Entire left column stays put while the work feed scrolls */}
         <div className="flex flex-col lg:sticky lg:top-0 lg:h-screen lg:pl-6 lg:pb-6">
           <SiteHeader pathname="/" />

@@ -15,7 +15,7 @@ export default function SiteNav({ pathname = "" }: { pathname?: string }) {
     "w-full rounded-[10px] px-3 py-2.5 text-left text-foreground transition-colors active:bg-surface";
 
   return (
-    <nav className="flex items-center gap-3 lg:gap-12" aria-label="Primary">
+    <nav className="relative flex items-center gap-3 lg:gap-12" aria-label="Primary">
       <MobileMenu>
         {nav.map((item) =>
           item.href === "/about" ? (
@@ -39,7 +39,7 @@ export default function SiteNav({ pathname = "" }: { pathname?: string }) {
         href="/"
         aria-label="Home"
         aria-current={homeActive ? "page" : undefined}
-        className="shrink-0"
+        className="absolute left-1/2 shrink-0 -translate-x-1/2 lg:static lg:translate-x-0"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -47,7 +47,7 @@ export default function SiteNav({ pathname = "" }: { pathname?: string }) {
           alt=""
           width={48}
           height={48}
-          className="h-9 w-9 rounded-full object-cover lg:h-12 lg:w-12"
+          className="avatar-flicker h-9 w-9 rounded-full object-cover lg:h-12 lg:w-12"
         />
       </a>
 

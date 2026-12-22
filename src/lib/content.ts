@@ -90,7 +90,7 @@ export const intro = {
     "I took a leave of absence at [UCLA Law School](https://law.ucla.edu/) 6 years ago and started an apprenticeship with an agency that helps early-stage designers and startups called [Upperstudy](https://upperstudy.com/).",
     "I was paired with a team of 3 cofounders to lead design for a company called [Checkmate](https://joincheckmate.com/). We grew to over 2 million users, reached hundreds of thousands of people a day, built a team of 30, and touched hundreds of millions in GMV for leading brands.",
     "I'm currently working with a small team at [NOVA](https://itsnova.com/), where we're building a network that connects creative talent with top jobs in the industry. The platform has connected creatives with over $100M in projects and aspires to build a better place for all professionals doing project-based work.",
-    "I am always learning quickly, failing often, and continuing to build net new things every single day. I love the challenge of starting from scratch and seeing products transform.",
+    "I am learning quickly, failing often, and continuing to build net new things every single day. I love the challenge of starting from scratch and seeing products transform.",
   ],
 } as const;
 

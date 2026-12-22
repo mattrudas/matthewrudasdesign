@@ -21,15 +21,10 @@ const LOGOS: Record<Company, React.ReactNode> = {
       <path d="M22.8032 0L10.3285 15.0695V5.68801H0V15.9975L13.0006 16C18.2094 16 22.5668 13.8123 25.695 10.0332L34 0.000839826L22.8032 0Z" />
     </svg>
   ),
-  // The stacked WS/WW mark from whatshouldwewatch.tv
+  // The cat mark from whatshouldwewatch.tv (silhouette with the screen cut out)
   Whatshouldwewatch: (
-    <svg width="14" height="14" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
-      <g fontFamily="Helvetica Neue, Arial, sans-serif" fontWeight="700" fontSize="22" textAnchor="middle">
-        <text x="10.5" y="18">W</text>
-        <text x="30" y="18">S</text>
-        <text x="10.5" y="39">W</text>
-        <text x="30" y="39">W</text>
-      </g>
+    <svg width="14" height="14" viewBox="21 22 455 457" fill="currentColor" aria-hidden="true">
+      <path fillRule="evenodd" d="M443.026 23.9387C458.317 17.5483 475.037 29.3193 474.177 45.8703L464.697 228.347C464.75 230.02 464.781 231.7 464.781 233.387V321.379C464.78 407.386 395.058 477.108 309.051 477.109H187.303C101.296 477.109 31.5726 407.386 31.5725 321.379V233.387C31.5725 231.697 31.6021 230.013 31.6555 228.335L22.177 45.8703C21.3172 29.3193 38.0376 17.5481 53.3293 23.9387L182.082 77.7453C183.815 77.6882 185.555 77.6574 187.302 77.6574H309.051C310.798 77.6574 312.538 77.6892 314.272 77.7463L443.026 23.9387Z M65.5098 295.283C65.5098 234.133 115.081 184.562 176.231 184.562H320.168C381.318 184.562 430.89 234.133 430.89 295.283V322.963C430.89 384.113 381.318 433.684 320.168 433.684H176.231C115.081 433.684 65.5098 384.113 65.5098 322.963V295.283Z" />
     </svg>
   ),
 };
